@@ -10,11 +10,11 @@ Elle suit les programmes du cycle 2 (annexes 3 et 4) et la démarche **Spec Driv
 
 ## Ce que fait l'application
 
-- **16 missions** : 7 en français, 9 en mathématiques (voir le tableau ci-dessous).
+- **22 missions** : 10 en français, 12 en mathématiques (voir le tableau ci-dessous).
 - **2 formats de réponse** : choix multiples (2 à 4 propositions) ou pavé numérique pour les calculs et les nombres.
 - **Bienveillance** : une question par écran, pas de chrono, pas de mot « faux ». Mauvaise réponse → un indice et un réessai. Deux mauvaises réponses → la bonne réponse et son explication.
-- **Récompenses** : +1 étoile par bonne réponse du premier coup, +2 si la mission est réussie sans faute ; maîtrise de la mission sur 3 étoiles ; 23 badges (16 badges de mission + 7 badges d'étape) ; écran de collection ; « Mission du jour ».
-- **Questions toujours nouvelles** en maths grâce à des générateurs (nombres, calcul mental, opérations, problèmes, fractions, horloge, graphiques).
+- **Récompenses** : +1 étoile par bonne réponse du premier coup, +2 si la mission est réussie sans faute ; maîtrise de la mission sur 3 étoiles ; 29 badges (22 badges de mission + 7 badges d'étape) ; écran de collection ; « Mission du jour ».
+- **Questions toujours nouvelles** en maths grâce à des générateurs (nombres, calcul mental, tables d'addition, doubles et moitiés, compléments, opérations, problèmes, fractions, horloge, graphiques).
 - **Visuels pédagogiques en SVG** : fractions (camembert, barre), horloges, figures, opérations posées, diagrammes en barres, tableaux à double entrée, mots en syllabes.
 - **Espace adulte** : suivi par profil (étoiles, missions terminées, parties, temps de jeu, détail par mission), réinitialisation et suppression.
 
@@ -39,6 +39,9 @@ Elle suit les programmes du cycle 2 (annexes 3 et 4) et la démarche **Spec Driv
 | `fr-ortho` | Français | Orthographe des mots | Orthographe lexicale |
 | `fr-lire` | Français | Je lis, je comprends | Lecture · compréhension |
 | `fr-ecoute` | Français | J'écoute, je comprends | Oral |
+| `fr-sujet-verbe` | Français | Le sujet et le verbe | Grammaire · sujet et verbe |
+| `fr-pronoms` | Français | Les pronoms personnels | Grammaire · pronoms |
+| `fr-c-s` | Français | La lettre C et la lettre S | Orthographe · lettres C et S |
 | `math-nombres` | Maths | Nombres jusqu'à 1000 | Numération |
 | `math-calcul` | Maths | Calcul malin | Calcul mental |
 | `math-operations` | Maths | Opérations | Les quatre opérations |
@@ -48,6 +51,9 @@ Elle suit les programmes du cycle 2 (annexes 3 et 4) et la démarche **Spec Driv
 | `math-temps` | Maths | L'heure et les durées | Repérage dans le temps |
 | `math-geo` | Maths | Formes, solides et espace | Espace et géométrie |
 | `math-donnees` | Maths | Enquêtes et graphiques | Organisation et gestion de données |
+| `math-tables` | Maths | Tables d'addition | Calcul mental · tables |
+| `math-doubles` | Maths | Doubles et moitiés | Calcul mental · doubles et moitiés |
+| `math-complements` | Maths | Compléments à 10 et à 100 | Calcul mental · compléments |
 
 Le détail (notions travaillées, exemples, limites) est dans [`specs/programme-ce1.md`](specs/programme-ce1.md).
 
@@ -75,7 +81,7 @@ La base est créée automatiquement au premier démarrage. Pour repartir de zér
 
 ```
 server.js                 Serveur HTTP + API JSON + SQLite (node:http, node:sqlite)
-content/catalog.json      Source de vérité : 16 missions, 8 avatars, 7 badges d'étape
+content/catalog.json      Source de vérité : 22 missions, 8 avatars, 7 badges d'étape
 public/
   index.html              Page unique
   css/styles.css          Design system et accessibilité
@@ -147,7 +153,7 @@ Le dossier `data/` (base SQLite) et `node_modules/` ne sont pas versionnés.
 ## Vérifications effectuées
 
 - `node --check` sur `server.js` et les 5 fichiers JS de `public/js/` : OK après la dernière modification.
-- Validation du contenu : 16 banques présentes, réponses et explications valides, 400 tirages par générateur, rendu des visuels : OK.
+- Validation du contenu : 22 banques présentes, réponses et explications valides, 400 tirages par générateur, rendu des visuels : OK.
 - Test de fumée API (base temporaire) : santé, catalogue, création et validation de profil, session parfaite (7 étoiles, badges `mission`, `Premier pas`, `Sans faute`), refus des entrées invalides, progression, réinitialisation, suppression, fichiers statiques, traversée de répertoire bloquée : OK.
 - Parcours dans un navigateur (Chromium piloté) : création de profil, carte, introduction, QCM, pavé numérique, indice, mauvaise réponse puis réponse révélée, pause, résultat, collection, réglages (police, mode calme), porte adulte, espace adulte, suppression du profil de test. Aucune erreur console. Largeurs observées : 432, 500 et 1009 px.
 

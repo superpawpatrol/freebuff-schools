@@ -559,4 +559,268 @@
       }),
     ],
   };
+
+  // -------------------------------------------------------------------------
+  // fr-sujet-verbe — Grammaire : repérer le groupe sujet et le verbe
+  // -------------------------------------------------------------------------
+  banks['fr-sujet-verbe'] = {
+    questions: [
+      qcm('boit', ['chat', 'lait', 'Le'], {
+        prompt: 'Dans « Le chat boit du lait. », quel mot est le verbe ?',
+        hint: 'Le verbe dit ce que fait le chat.',
+        explain: '« boit » est le verbe : il dit ce que fait le chat.',
+      }),
+      qcm('Le chat', ['boit', 'du lait', 'lait'], {
+        prompt: 'Dans « Le chat boit du lait. », quel est le sujet ?',
+        hint: 'Pose la question : « Qui est-ce qui boit du lait ? »',
+        explain: '« Le chat » est le sujet : c’est lui qui boit du lait.',
+      }),
+      qcm('jouent', ['enfants', 'cour', 'dans'], {
+        prompt: 'Dans « Les enfants jouent dans la cour. », quel mot est le verbe ?',
+        hint: 'Le verbe dit ce que font les enfants.',
+        explain: '« jouent » est le verbe : il dit ce que font les enfants.',
+      }),
+      qcm('Les enfants', ['jouent', 'dans la cour', 'cour'], {
+        prompt: 'Dans « Les enfants jouent dans la cour. », quel est le sujet ?',
+        hint: 'Pose la question : « Qui est-ce qui joue dans la cour ? »',
+        explain: '« Les enfants » est le sujet : ce sont eux qui jouent dans la cour.',
+      }),
+      qcm('Qui est-ce qui court vite ?', ['Où court le chien ?', 'Que fait le chien ?', 'Quand court le chien ?'], {
+        prompt: 'Pour trouver le sujet de « Le chien court vite. », quelle question poses-tu ?',
+        hint: 'On demande « Qui est-ce qui... ? » pour trouver le sujet.',
+        explain: 'On pose la question « Qui est-ce qui court vite ? ». La réponse est « Le chien » : c’est le sujet.',
+      }),
+      qcm('Ma sœur', ['prépare', 'un gâteau', 'gâteau'], {
+        prompt: 'Dans « Ma sœur prépare un gâteau. », quel est le sujet ?',
+        hint: 'Pose la question : « Qui est-ce qui prépare un gâteau ? »',
+        explain: '« Ma sœur » est le sujet : c’est elle qui prépare un gâteau.',
+      }),
+      qcm('prépare', ['sœur', 'gâteau', 'un'], {
+        prompt: 'Dans « Ma sœur prépare un gâteau. », quel mot est le verbe ?',
+        hint: 'Le verbe dit ce que fait ma sœur.',
+        explain: '« prépare » est le verbe : il dit ce que fait ma sœur.',
+      }),
+      qcm('Le soleil', ['brille', 'Le', 'soleil'], {
+        prompt: 'Dans « Le soleil brille. », quel est le groupe sujet ?',
+        hint: 'Pose la question : « Qui est-ce qui brille ? »',
+        explain: '« Le soleil » est le groupe sujet : c’est lui qui brille.',
+      }),
+      qcm('Les oiseaux', ['chantent', 'dans les arbres', 'arbres'], {
+        prompt: 'Dans « Les oiseaux chantent dans les arbres. », quel est le sujet ?',
+        hint: 'Pose la question : « Qui est-ce qui chante dans les arbres ? »',
+        explain: '« Les oiseaux » est le sujet : ce sont eux qui chantent dans les arbres.',
+      }),
+      qcm('dort', ['bébé', 'Le', 'il'], {
+        prompt: 'Dans « Le bébé dort. », quel mot est le verbe ?',
+        hint: 'Le verbe dit ce que fait le bébé.',
+        explain: '« dort » est le verbe : il dit ce que fait le bébé.',
+      }),
+      qcm('mes parents', ['Demain', 'partiront', 'en vacances'], {
+        prompt: 'Dans « Demain, mes parents partiront en vacances. », quel est le sujet ?',
+        hint: 'Pose la question : « Qui est-ce qui partira en vacances ? »',
+        explain: '« mes parents » est le sujet. « Demain » indique le temps, pas la personne qui fait l’action.',
+      }),
+      qcm('Elle', ['mange', 'une pomme', 'pomme'], {
+        prompt: 'Dans « Elle mange une pomme. », quel est le sujet ?',
+        hint: 'Le sujet peut être un pronom, comme « il », « elle », « nous »...',
+        explain: '« Elle » est le sujet : c’est un pronom personnel sujet.',
+      }),
+      qcm('La petite fille', ['dessine', 'petite', 'fille'], {
+        prompt: 'Dans « La petite fille dessine. », quel est le groupe sujet ?',
+        hint: 'Pose la question : « Qui est-ce qui dessine ? »',
+        explain: '« La petite fille » est le groupe sujet : c’est toute cette expression qui dit qui dessine.',
+      }),
+      qcm('Mon frère et moi', ['jouons', 'aux cartes', 'cartes'], {
+        prompt: 'Dans « Mon frère et moi jouons aux cartes. », quel est le sujet ?',
+        hint: 'Pose la question : « Qui est-ce qui joue aux cartes ? »',
+        explain: '« Mon frère et moi » est le sujet : il y a deux personnes, le sujet est au pluriel.',
+      }),
+      qcm('Qui est-ce qui pousse vite ?', ['Où poussent les fleurs ?', 'Que font les fleurs ?', 'Comment poussent les fleurs ?'], {
+        prompt: 'Pour trouver le sujet de « Les fleurs poussent vite. », quelle question poses-tu ?',
+        hint: 'On demande « Qui est-ce qui... ? » pour trouver le sujet.',
+        explain: 'On pose la question « Qui est-ce qui pousse vite ? ». La réponse est « Les fleurs » : c’est le sujet.',
+      }),
+      qcm('Le sujet', ['Le verbe', 'Le déterminant', 'L’adjectif'], {
+        prompt: 'Dans une phrase, quel mot ou groupe de mots dit qui fait l’action ?',
+        hint: 'C’est celui dont on parle, celui qui fait ce que dit le verbe.',
+        explain: 'Le sujet dit qui fait l’action (ou de qui on parle). Le verbe dit ce qu’il fait.',
+      }),
+    ],
+  };
+
+  // -------------------------------------------------------------------------
+  // fr-pronoms — Grammaire : les pronoms personnels sujets
+  // -------------------------------------------------------------------------
+  banks['fr-pronoms'] = {
+    questions: [
+      qcm('Il', ['Elle', 'Ils', 'Elles'], {
+        prompt: 'Remplace le sujet par un pronom : « Le chien aboie. » → « ___ aboie. »',
+        hint: '« Le chien » est masculin singulier.',
+        explain: '« Le chien » est masculin singulier : on le remplace par « il » → « Il aboie. »',
+      }),
+      qcm('Elle', ['Il', 'Ils', 'Elles'], {
+        prompt: 'Remplace le sujet par un pronom : « Léa chante. » → « ___ chante. »',
+        hint: '« Léa » est une fille : le sujet est féminin singulier.',
+        explain: '« Léa » est féminin singulier : on le remplace par « elle » → « Elle chante. »',
+      }),
+      qcm('Ils', ['Il', 'Elle', 'Elles'], {
+        prompt: 'Remplace le sujet par un pronom : « Les enfants rient. » → « ___ rient. »',
+        hint: '« Les enfants » est masculin pluriel (même s’il y a des filles et des garçons).',
+        explain: '« Les enfants » est masculin pluriel : on le remplace par « ils » → « Ils rient. »',
+      }),
+      qcm('Elles', ['Il', 'Elle', 'Ils'], {
+        prompt: 'Remplace le sujet par un pronom : « Les filles dansent. » → « ___ dansent. »',
+        hint: '« Les filles » est féminin pluriel.',
+        explain: '« Les filles » est féminin pluriel : on les remplace par « elles » → « Elles dansent. »',
+      }),
+      qcm('Nous', ['Vous', 'Ils', 'Je'], {
+        prompt: 'Remplace le sujet par un pronom : « Papa et moi préparons un gâteau. » → « ___ préparons un gâteau. »',
+        hint: 'Il y a la personne qui parle (moi) et quelqu’un d’autre avec elle.',
+        explain: 'Quand je parle de moi et d’une autre personne, j’utilise « nous » → « Nous préparons un gâteau. »',
+      }),
+      qcm('Vous', ['Nous', 'Ils', 'Tu'], {
+        prompt: 'Remplace le sujet par un pronom : « Toi et Léo rangez la chambre. » → « ___ rangez la chambre. »',
+        hint: 'On parle à plusieurs personnes : toi et Léo.',
+        explain: 'Quand on parle à plusieurs personnes (toi et Léo), on utilise « vous » → « Vous rangez la chambre. »',
+      }),
+      qcm('Ils', ['Elles', 'Il', 'Elle'], {
+        prompt: 'Quel pronom peut remplacer « les livres » ?',
+        hint: '« Les livres » est masculin pluriel.',
+        explain: '« Les livres » est masculin pluriel : on le remplace par « ils ».',
+      }),
+      qcm('Je', ['mange', 'une', 'pomme'], {
+        prompt: 'Dans « Je mange une pomme. », quel mot est le pronom personnel sujet ?',
+        hint: 'Le pronom personnel sujet est devant le verbe.',
+        explain: '« Je » est le pronom personnel sujet : il est devant le verbe « mange ».',
+      }),
+      qcm('Nous', ['jouons', 'dehors', 'joue'], {
+        prompt: 'Dans « Nous jouons dehors. », quel mot est le pronom personnel sujet ?',
+        hint: 'Cherche le mot qui dit qui joue.',
+        explain: '« Nous » est le pronom personnel sujet : il dit qui joue.',
+      }),
+      qcm('Nous', ['Vous', 'Elles', 'Je'], {
+        prompt: 'Quel pronom peut remplacer « ma sœur et moi » ?',
+        hint: 'Il y a « moi » : c’est la personne qui parle avec quelqu’un d’autre.',
+        explain: '« Ma sœur et moi », c’est moi avec une autre personne : on utilise « nous ».',
+      }),
+      qcm('je, tu, il, elle, nous, vous, ils, elles', ['un, deux, trois, quatre', 'hier, aujourd’hui, demain', 'le, la, les, des'], {
+        prompt: 'Quels mots sont des pronoms personnels sujets ?',
+        hint: 'Ce sont les petits mots qui remplacent le sujet devant le verbe.',
+        explain: 'Les pronoms personnels sujets sont : je, tu, il, elle, nous, vous, ils, elles.',
+      }),
+      qcm('un nom masculin singulier', ['un nom féminin singulier', 'un nom pluriel', 'un verbe'], {
+        prompt: 'Le pronom « il » remplace...',
+        hint: 'Pense à « Le chien aboie. » → « Il aboie. »',
+        explain: '« Il » remplace un nom masculin singulier. « Elle » remplace un nom féminin singulier.',
+      }),
+      qcm('Il', ['Elle', 'Ils', 'Elles'], {
+        prompt: 'Remplace le sujet par un pronom : « Le vélo roule vite. » → « ___ roule vite. »',
+        hint: '« Le vélo » est masculin singulier.',
+        explain: '« Le vélo » est masculin singulier : on le remplace par « il » → « Il roule vite. »',
+      }),
+      qcm('Elle', ['Il', 'Ils', 'Elles'], {
+        prompt: 'Remplace le sujet par un pronom : « Maman lit un livre. » → « ___ lit un livre. »',
+        hint: '« Maman » est féminin singulier.',
+        explain: '« Maman » est féminin singulier : on le remplace par « elle » → « Elle lit un livre. »',
+      }),
+      qcm('Tu', ['Je', 'Il', 'Nous'], {
+        prompt: 'Complète : « ___ as un joli cartable. » (on parle à l’enfant)',
+        hint: 'Quand on parle à quelqu’un, on utilise « tu ».',
+        explain: 'Quand on parle à quelqu’un, on dit « tu » → « Tu as un joli cartable. »',
+      }),
+      qcm('Nous', ['Vous', 'Ils', 'Tu'], {
+        prompt: 'Complète : « ___ sommes dans la cour. » (notre groupe et moi)',
+        hint: '« Moi et les autres », c’est « nous ».',
+        explain: 'Quand on parle de soi et des autres, on utilise « nous » → « Nous sommes dans la cour. »',
+      }),
+    ],
+  };
+
+  // -------------------------------------------------------------------------
+  // fr-c-s — Orthographe : la lettre c et la lettre s
+  // -------------------------------------------------------------------------
+  banks['fr-c-s'] = {
+    questions: [
+      qcm('le son [s]', ['le son [k]', 'le son [ch]', 'elle ne s’entend pas'], {
+        prompt: 'Dans le mot « cerise », comment se prononce la lettre c ?',
+        hint: 'Dis le mot à voix haute : ce-ri-se.',
+        explain: 'Devant e, la lettre c se prononce [s] : ce-ri-se.',
+      }),
+      qcm('le son [k]', ['le son [s]', 'le son [ch]', 'elle ne s’entend pas'], {
+        prompt: 'Dans le mot « cartable », comment se prononce la lettre c ?',
+        hint: 'Dis le mot à voix haute : car-table.',
+        explain: 'Devant a, la lettre c se prononce [k] : car-table.',
+      }),
+      qcm('comme [s]', ['comme [k]', 'comme [ch]', 'comme [z]'], {
+        prompt: 'Devant i, e ou y, la lettre c se prononce...',
+        hint: 'Pense à « citron », « cerise » et « cygne ».',
+        explain: 'Devant i, e ou y, la lettre c se prononce [s] : citron, cerise, cygne.',
+      }),
+      qcm('ç', ['c', 's', 'z'], {
+        prompt: 'Dans le mot « garçon », quelle lettre fait le son [s] ?',
+        hint: 'La lettre c prend une cédille devant o.',
+        explain: 'C’est la lettre ç qui fait le son [s] dans « garçon ».',
+      }),
+      qcm('le son [s]', ['le son [z]', 'le son [ch]', 'elle ne s’entend pas'], {
+        prompt: 'Dans le mot « soleil », comment se prononce la lettre s ?',
+        hint: 'Dis le mot à voix haute : so-leil.',
+        explain: 'Au début du mot, la lettre s fait le son [s] : so-leil.',
+      }),
+      qcm('le son [z]', ['le son [s]', 'le son [ch]', 'elle ne s’entend pas'], {
+        prompt: 'Dans le mot « maison », comment se prononce la lettre s ?',
+        hint: 'Dis le mot à voix haute : mai-son. Écoute bien le bruit du s.',
+        explain: 'Entre deux voyelles, la lettre s se prononce [z] : mai-son.',
+      }),
+      qcm('comme [z]', ['comme [s]', 'comme [ch]', 'elle ne s’entend pas'], {
+        prompt: 'Entre deux voyelles, la lettre s se prononce...',
+        hint: 'Pense à « rose », « maison » ou « oiseau ».',
+        explain: 'Entre deux voyelles, la lettre s se prononce [z] : rose, maison, oiseau.',
+      }),
+      qcm('ss', ['s', 'c', 'z'], {
+        prompt: 'Pour faire le son [s] entre deux voyelles, quelles lettres écrit-on souvent ?',
+        hint: 'Pense au mot « poisson ».',
+        explain: 'Entre deux voyelles, on écrit souvent « ss » pour faire le son [s] : poisson, classe.',
+      }),
+      qcm('ss', ['s', 'c', 'z'], {
+        prompt: 'Complète : « un poi___on » (un animal qui nage)',
+        hint: 'Le son [s] est entre deux voyelles : o et o.',
+        explain: 'On écrit « poisson » avec deux s : p-o-i-s-s-o-n.',
+      }),
+      qcm('s', ['ss', 'c', 'ç'], {
+        prompt: 'Complète : « une mai___on » (l’endroit où l’on habite)',
+        hint: 'On entend le son [z] : un seul s suffit entre deux voyelles.',
+        explain: 'On écrit « maison » avec un seul s : il fait le son [z].',
+      }),
+      qcm('ss', ['c', 's', 'z'], {
+        prompt: 'Dans le mot « classe », quelles lettres font le son [s] ?',
+        hint: 'La lettre c est juste devant le l : elle fait le son [k].',
+        explain: 'Dans « classe », le c fait [k] et les deux s font [s] : c-l-a-s-s-e.',
+      }),
+      qcm('elle ne s’entend pas', ['le son [k]', 'le son [s]', 'le son [ch]'], {
+        prompt: 'Dans le mot « blanc », que fait la lettre c à la fin ?',
+        hint: 'Écoute : blan... On n’entend pas le c.',
+        explain: 'À la fin de « blanc », la lettre c est muette : elle ne s’entend pas.',
+      }),
+      qcm('le son [k]', ['le son [s]', 'le son [ch]', 'elle ne s’entend pas'], {
+        prompt: 'Dans le mot « école », comment se prononce la lettre c ?',
+        hint: 'Dis le mot à voix haute : é-co-le.',
+        explain: 'Devant o, la lettre c se prononce [k] : é-co-le.',
+      }),
+      qcm('le son [z]', ['le son [s]', 'le son [ch]', 'elle ne s’entend pas'], {
+        prompt: 'Dans le mot « oiseau », comment se prononce la lettre s ?',
+        hint: 'Dis le mot à voix haute : oi-seau.',
+        explain: 'Entre deux voyelles, la lettre s se prononce [z] : oi-seau.',
+      }),
+      qcm('ç', ['c', 's', 'ss'], {
+        prompt: 'Complète : « la le___on » (ce que la maîtresse explique)',
+        hint: 'Devant o, la lettre c a besoin d’une cédille pour faire [s].',
+        explain: 'On écrit « leçon » : l-e-ç-o-n. La cédille donne le son [s].',
+      }),
+      qcm('garçon', ['garcon', 'garson', 'garsson'], {
+        prompt: 'Quel mot est bien orthographié ?',
+        hint: 'Devant o, il faut une cédille pour faire le son [s].',
+        explain: 'On écrit « garçon » : g-a-r-ç-o-n.',
+      }),
+    ],
+  };
 })();

@@ -23,10 +23,10 @@ Objectifs :
 ## 3. Périmètre de la V1
 
 Dans le périmètre :
-- profils locaux (prénom/surnom + avatar), carte des missions, 16 missions (7 en français, 9 en mathématiques) ;
+- profils locaux (prénom/surnom + avatar), carte des missions, 22 missions (10 en français, 12 en mathématiques) ;
 - deux formats de réponse : choix multiples (2 à 4 propositions) et pavé numérique ;
 - indices, explications, réessai, correction montrée après deux erreurs ;
-- étoiles, maîtrise par mission (1 à 3 étoiles), 23 badges, collection, mission du jour ;
+- étoiles, maîtrise par mission (1 à 3 étoiles), 29 badges, collection, mission du jour ;
 - réglages d'accessibilité (police dyslexie, taille, lecture à voix haute, mode calme, sons) ;
 - pause calme avec respiration ;
 - espace adulte avec suivi, réinitialisation et suppression ;
@@ -53,7 +53,7 @@ Hors périmètre V1 (à ne pas ajouter sans nouvelle spécification) :
 
 ### FR-02 — Carte et progression
 
-- La carte présente deux mondes : Français (7 missions) et Mathématiques (9 missions).
+- La carte présente deux mondes : Français (10 missions) et Mathématiques (12 missions).
 - Chaque mission affiche : icône, titre, sous-domaine du programme, meilleure maîtrise (0 à 3 étoiles).
 - Chaque monde affiche le nombre de missions terminées et une barre de progression.
 - Une mission est « terminée » dès qu'elle a été jouée jusqu'au bout au moins une fois.
@@ -97,15 +97,15 @@ Barème calculé **côté serveur** à partir du score (`score` = bonnes répons
 | Total d'étoiles du profil | somme des `stars` de toutes les sessions |
 | Meilleure maîtrise d'une mission | maximum des `rating` de ses sessions |
 
-Badges (23 au total) :
-- **16 badges de mission** (`mission:<id>`) : débloqué à la première mission terminée.
+Badges (29 au total) :
+- **22 badges de mission** (`mission:<id>`) : débloqué à la première mission terminée.
 - **7 badges d'étape** (`milestones` du catalogue) :
   - `first-mission` « Premier pas » : terminer une première mission ;
   - `perfect` « Sans faute » : réussir une mission sans aucune erreur ;
   - `stars-50` « Chasseur d'étoiles » : gagner 50 étoiles ;
   - `stars-100` « Légende des étoiles » : gagner 100 étoiles ;
-  - `fr-explorer` « As des mots » : terminer les 7 missions de français ;
-  - `math-explorer` « As des nombres » : terminer les 9 missions de mathématiques ;
+  - `fr-explorer` « As des mots » : terminer les 10 missions de français ;
+  - `math-explorer` « As des nombres » : terminer les 12 missions de mathématiques ;
   - `champion` « Grand champion CE1 » : terminer toutes les missions.
 
 Écran de fin de mission :
@@ -115,11 +115,11 @@ Badges (23 au total) :
 - boutons « Rejouer », « Retour à la carte », « Ma collection ».
 - En cas d'échec d'enregistrement réseau : l'écran de résultat s'affiche quand même avec un message d'avertissement ; aucune écriture en double n'est possible (garde côté client + validation serveur).
 
-Collection : total d'étoiles, compteur de badges (`x / 23`), grille des badges de mission puis des badges d'étape ; un badge verrouillé est grisé avec un cadenas et sa condition.
+Collection : total d'étoiles, compteur de badges (`x / 29`), grille des badges de mission puis des badges d'étape ; un badge verrouillé est grisé avec un cadenas et sa condition.
 
 ### FR-06 — Contenu pédagogique
 
-16 missions, détaillées dans `programme-ce1.md`. Résumé :
+22 missions, détaillées dans `programme-ce1.md`. Résumé :
 
 | Id | Matière | Titre | Sous-domaine |
 |---|---|---|---|
@@ -130,6 +130,9 @@ Collection : total d'étoiles, compteur de badges (`x / 23`), grille des badges 
 | `fr-ortho` | Français | Orthographe des mots | Orthographe lexicale |
 | `fr-lire` | Français | Je lis, je comprends | Lecture · compréhension |
 | `fr-ecoute` | Français | J'écoute, je comprends | Oral |
+| `fr-sujet-verbe` | Français | Le sujet et le verbe | Grammaire · sujet et verbe |
+| `fr-pronoms` | Français | Les pronoms personnels | Grammaire · pronoms |
+| `fr-c-s` | Français | La lettre C et la lettre S | Orthographe · lettres C et S |
 | `math-nombres` | Maths | Nombres jusqu'à 1000 | Numération |
 | `math-calcul` | Maths | Calcul malin | Calcul mental |
 | `math-operations` | Maths | Opérations | Les quatre opérations |
@@ -139,6 +142,9 @@ Collection : total d'étoiles, compteur de badges (`x / 23`), grille des badges 
 | `math-temps` | Maths | L'heure et les durées | Repérage dans le temps |
 | `math-geo` | Maths | Formes, solides et espace | Espace et géométrie |
 | `math-donnees` | Maths | Enquêtes et graphiques | Organisation et gestion de données |
+| `math-tables` | Maths | Tables d'addition | Calcul mental · tables |
+| `math-doubles` | Maths | Doubles et moitiés | Calcul mental · doubles et moitiés |
+| `math-complements` | Maths | Compléments à 10 et à 100 | Calcul mental · compléments |
 
 Chaque question contient au minimum : `prompt`, `answer` (index pour un QCM, nombre pour le pavé), `explain` (explication affichée après la réponse). Champs facultatifs : `hint` (indice), `choices`, `passage` (texte à lire/écouter), `visual` (visuel SVG), `say`.
 
@@ -147,12 +153,15 @@ Visuels disponibles : mot découpé en syllabes colorées, fraction (camembert o
 Missions à questions générées (nouvelles questions à chaque partie) :
 - `math-nombres` : générateur (7 types) + 2 questions tirées d'une banque de 4 ;
 - `math-calcul` : générateur seul (13 types) ;
+- `math-tables` : générateur seul (4 types : table, terme manquant, petit problème, plus grand résultat) ;
+- `math-doubles` : générateur (6 types) + 2 questions statiques ;
+- `math-complements` : générateur (7 types) + 2 questions statiques ;
 - `math-operations` : générateur (6 types) + 2 questions statiques ;
 - `math-problemes` : générateur (6 types) + 2 questions tirées d'une banque de 5 ;
 - `math-fractions` : générateur (7 types) + 2 questions statiques ;
 - `math-temps` : générateur d'horloge + 3 questions tirées d'une banque de 15 ;
 - `math-donnees` : générateur (4 types) sur diagramme en barres + 3 questions tirées d'une banque de 6 (tableau).
-Les 7 missions de français et `math-mesures`, `math-geo` sont des banques statiques (9 à 17 questions), dont 5 sont tirées au hasard par session.
+Les 10 missions de français et `math-mesures`, `math-geo` sont des banques statiques (9 à 17 questions), dont 5 sont tirées au hasard par session.
 
 Règles de contenu :
 - nombres entiers ≤ 1000 pour les calculs et les problèmes ; dénominateurs de fractions ∈ {2, 3, 4, 5, 6, 8, 10} ; fractions ≤ 1 ;
@@ -213,7 +222,7 @@ Autres exigences :
 
 ## 6. Scénarios d'acceptation du MVP
 
-1. **Créer un profil** — Étant donné aucun profil, quand je saisis « Lina », choisis 🦊 et valide, alors la carte s'ouvre avec « Bonjour Lina ! », 0 étoile et 16 missions.
+1. **Créer un profil** — Étant donné aucun profil, quand je saisis « Lina », choisis 🦊 et valide, alors la carte s'ouvre avec « Bonjour Lina ! », 0 étoile et 22 missions.
 2. **Commencer une mission** — Quand je choisis « Sons et syllabes » puis « Commencer la mission », alors la question 1 sur 5 s'affiche, sans chrono, avec « Écouter », « Un indice » et les choix.
 3. **Réussite immédiate** — Quand je choisis la bonne réponse du premier coup, alors le message « ⭐ Bravo ! +1 étoile » et l'explication s'affichent, et le bouton « Continuer » apparaît.
 4. **Erreur puis réussite** — Quand je choisis une mauvaise réponse, alors elle est barrée, l'indice s'affiche, je peux choisir à nouveau ; si je trouve au 2e essai, j'obtiens « Bravo, c'est la bonne réponse ! » sans étoile.

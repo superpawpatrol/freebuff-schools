@@ -14,7 +14,7 @@ Chaque tâche renvoie au fichier concerné et, pour les étapes de construction,
 ## Phase 1 — Socle serveur et données (prompt 1)
 
 - [x] T-06 Créer `package.json` (scripts `start` / `dev`, `engines.node >= 22.5`, aucune dépendance) et `.gitignore` (`data/`, `node_modules/`, logs).
-- [x] T-07 Créer `content/catalog.json` : 16 missions (7 français, 9 maths), 8 avatars, 7 badges d'étape, `questionsPerMission = 5`.
+- [x] T-07 Créer `content/catalog.json` : 22 missions (10 français, 12 maths), 8 avatars, 7 badges d'étape, `questionsPerMission = 5`.
 - [x] T-08 Implémenter le serveur statique (`public/`, `index.html` par défaut, repli monopage, protection contre la traversée de répertoire, types MIME). → `server.js`
 - [x] T-09 Créer la base SQLite (`profiles`, `sessions`, `badges`, index, clés étrangères, WAL) dans `data/ce1.db`, chemin surchargeable par `CE1_DB_PATH`. → `server.js`
 - [x] T-10 Implémenter `GET /api/health` et `GET /api/catalog`.
@@ -28,9 +28,9 @@ Chaque tâche renvoie au fichier concerné et, pour les étapes de construction,
 ## Phase 2 — Contenu pédagogique (prompt 2)
 
 - [x] T-17 Créer les utilitaires communs (`shuffle`, `randInt`, `pick`, `sample`, `qcm`, `escapeHtml`). → `public/js/core.js`
-- [x] T-18 Rédiger la banque français : `fr-sons` (14), `fr-mots` (15), `fr-phrase` (14), `fr-accords` (16), `fr-ortho` (15), `fr-lire` (9), `fr-ecoute` (12). → `public/js/data/francais.js`
+- [x] T-18 Rédiger la banque français : `fr-sons` (14), `fr-mots` (15), `fr-phrase` (14), `fr-accords` (16), `fr-ortho` (15), `fr-lire` (9), `fr-ecoute` (12), `fr-sujet-verbe` (16), `fr-pronoms` (16), `fr-c-s` (16). → `public/js/data/francais.js`
 - [x] T-19 Rédiger la banque maths : `math-mesures` (16), `math-geo` (17), `math-temps` (15 + générateur d'horloge), `math-donnees` (6 + 4 générateurs). → `public/js/data/maths.js`
-- [x] T-20 Écrire les générateurs : `math-nombres` (7 types), `math-calcul` (13 types), `math-operations` (6 types), `math-problemes` (6 types), `math-fractions` (7 types).
+- [x] T-20 Écrire les générateurs : `math-nombres` (7 types), `math-calcul` (13 types), `math-tables` (4 types), `math-doubles` (6 types), `math-complements` (7 types), `math-operations` (6 types), `math-problemes` (6 types), `math-fractions` (7 types).
 - [x] T-21 Vérifier chaque question : une seule bonne réponse, explication et indice présents, bornes CE1 (≤ 1000, dénominateurs 2/3/4/5/6/8/10, fractions ≤ 1), propositions distinctes.
 - [x] T-22 Valider le contenu par script (400 tirages par générateur, rendu des visuels) : « VALIDATION CONTENU OK ».
 - [ ] T-23 Relecture pédagogique par un enseignant de CE1 (non faite : à prévoir avant diffusion en classe).
@@ -59,7 +59,7 @@ Chaque tâche renvoie au fichier concerné et, pour les étapes de construction,
 ## Phase 5 — Récompenses et collection (prompt 5)
 
 - [x] T-39 Calculer et afficher la maîtrise de chaque mission (0 à 3 étoiles) et la progression des mondes.
-- [x] T-40 Débloquer et afficher le badge de mission et les 7 badges d'étape (23 badges au total).
+- [x] T-40 Débloquer et afficher le badge de mission et les 7 badges d'étape (29 badges au total).
 - [x] T-41 Créer l'écran « Ma collection » (total d'étoiles, compteur, badges verrouillés / débloqués avec condition).
 - [x] T-42 Choisir la « Mission du jour » (mission la moins jouée, stable pour un profil et un jour).
 - [x] T-43 Ajouter les sons Web Audio (réussite, essai, fanfare) et les confettis, désactivés par le mode calme.
@@ -92,6 +92,13 @@ Chaque tâche renvoie au fichier concerné et, pour les étapes de construction,
 - [x] T-61 Vérifier `node --check` sur tous les fichiers JS après la dernière modification.
 - [x] T-62 Commit et push de la version 1.0 sur la branche `v1.0` de `superpawpatrol/freebuff-schools` (dépôt connecté), à la demande du demandeur. Le dépôt `superpawpatrol/school-ce1` n'est pas connecté : rien n'y a été poussé.
 - [ ] T-63 Mise en ligne (hébergement) : non prévue en V1.
+
+## Ajouts après la version 1.0 (demande du demandeur)
+
+- [x] T-64 Ajouter les missions de maths `math-tables` (tables d'addition de +1 à +10), `math-doubles` (doubles et moitiés) et `math-complements` (compléments à 10 et à 100). → `public/js/data/maths.js`, `content/catalog.json`
+- [x] T-65 Ajouter les missions de français `fr-sujet-verbe` (le sujet et le verbe), `fr-pronoms` (les pronoms personnels) et `fr-c-s` (la lettre C et la lettre S). → `public/js/data/francais.js`, `content/catalog.json`
+- [x] T-66 Mettre à jour les badges d'étape (`fr-explorer` : 10 missions, `math-explorer` : 12 missions), la spécification, le plan, le référentiel, le README et le prompt pack (22 missions, 29 badges).
+- [x] T-67 Vérifier le contenu ajouté (22 banques, 400 tirages par générateur) et le parcours dans le navigateur des nouvelles missions.
 
 ## Pistes V2 (hors périmètre V1)
 

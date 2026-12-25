@@ -13,7 +13,7 @@ Deux principes de transposition :
 1. Les contenus de l'application sont des questions à réponse unique et vérifiable, adaptées à un enfant de 7 ans (consignes courtes, texte lu à voix haute, visuels).
 2. Les grandeurs numériques restent dans les limites du CE1 : nombres entiers jusqu'à 1000, tables de 0 à 10, dénominateurs 2, 3, 4, 5, 6, 8, 10, durées en heures/minutes, euros et centimes.
 
-## 1. Français — 7 missions
+## 1. Français — 10 missions
 
 ### `fr-sons` — Sons et syllabes (Lecture · décodage) — 14 questions
 
@@ -103,7 +103,42 @@ Programme (langage oral) : écouter pour comprendre des messages oraux simples, 
 | Comprendre une histoire | ce que Nino a pris pour manger ; où est allée Inès |
 | Instruction de jeu | jeu des statues : que faire quand la musique s'arrête ? |
 
-## 2. Mathématiques — 9 missions
+### `fr-sujet-verbe` — Le sujet et le verbe (Grammaire · sujet et verbe) — 16 questions
+
+Programme (étude de la langue — grammaire de phrase) : identifier le groupe sujet et le verbe, trouver le sujet en posant la question « Qui est-ce qui... ? », reconnaître un sujet composé ou un pronom sujet.
+
+| Ce qui est travaillé | Exemples dans l'application |
+|---|---|
+| Repérer le verbe | « Le chat boit du lait. » → « boit » ; « Les enfants jouent dans la cour. » → « jouent » |
+| Repérer le sujet | « Ma sœur prépare un gâteau. » → « Ma sœur » ; « Demain, mes parents partiront en vacances. » → « mes parents » |
+| Question pour trouver le sujet | « Qui est-ce qui court vite ? » (Le chien court vite.) |
+| Sujet composé ou pronom | « Mon frère et moi jouons aux cartes. » → « Mon frère et moi » ; « Elle mange une pomme. » → « Elle » |
+| Définition | le sujet dit qui fait l'action ; le verbe dit ce qu'il fait |
+
+### `fr-pronoms` — Les pronoms personnels (Grammaire · pronoms) — 16 questions
+
+Programme (étude de la langue) : connaître les pronoms personnels sujets (je, tu, il, elle, nous, vous, ils, elles), remplacer un groupe sujet par un pronom, choisir le pronom selon la personne et le genre.
+
+| Ce qui est travaillé | Exemples dans l'application |
+|---|---|
+| Remplacer par il / elle / ils / elles | « Le chien » → « Il » ; « Léa » → « Elle » ; « Les enfants » → « Ils » ; « Les filles » → « Elles » |
+| Remplacer par nous / vous | « Papa et moi » → « Nous » ; « Toi et Léo » → « Vous » |
+| Repérer le pronom sujet | « Je mange une pomme. » → « Je » ; « Nous jouons dehors. » → « Nous » |
+| Connaître la liste | je, tu, il, elle, nous, vous, ils, elles |
+| Compléter une phrase | « Tu as un joli cartable. » ; « Nous sommes dans la cour. » |
+
+### `fr-c-s` — La lettre C et la lettre S (Orthographe · lettres C et S) — 16 questions
+
+Programme (étude de la langue — correspondances graphophonologiques) : connaître la valeur des lettres c et s : c devant e, i, y → [s] ; c devant a, o, u → [k] ; ç devant a, o, u → [s] ; s entre deux voyelles → [z] ; ss entre deux voyelles → [s] ; c muet à la fin (blanc).
+
+| Ce qui est travaillé | Exemples dans l'application |
+|---|---|
+| La lettre c | « cerise » → [s] ; « cartable » et « école » → [k] ; « citron » ; cédille de « garçon » et « leçon » |
+| La lettre s | « soleil » → [s] ; « maison » et « oiseau » → [z] ; « poisson » et « classe » → « ss » |
+| Lettre muette | le « c » de « blanc » ne s'entend pas |
+| Orthographe d'un mot | « garçon » bien orthographié ; « poisson », « maison », « leçon » complétés |
+
+## 2. Mathématiques — 12 missions
 
 ### `math-nombres` — Nombres jusqu'à 1000 (Numération) — 4 questions statiques (2 tirées par partie) + générateur (7 types)
 
@@ -217,9 +252,43 @@ Programme : lire et prélever une information dans un tableau à double entrée,
 | Tableau à double entrée | transport des élèves (filles / garçons / total) : lire « 29 filles en vélo », le total d'une ligne ou d'une colonne, le moyen de transport le plus utilisé |
 | Diagramme en barres (généré) | lire une valeur ; trouver le fruit préféré (barre la plus haute) ; calculer un écart (« combien d'élèves de plus… ») ; additionner pour obtenir un total |
 
+### `math-tables` — Tables d'addition (Calcul mental · tables) — générateur seul (4 types)
+
+Programme (nombres et calculs) : connaître et mémoriser les tables d'addition de +1 à +10, calculer mentalement une somme, trouver un terme manquant.
+
+| Ce qui est travaillé | Exemples dans l'application |
+|---|---|
+| Tables de +1 à +10 | « Calcule : 7 + 6 » (table de +7 ou de +6) |
+| Terme manquant | « 6 + … = 14 » puis « 14 − 6 = 8 » |
+| Petit problème | « Lina a 8 billes. Elle en gagne 5 de plus. » |
+| Comparer des sommes | « Quelle addition donne le plus grand résultat ? » (4 additions, résultats distincts) |
+
+### `math-doubles` — Doubles et moitiés (Calcul mental · doubles et moitiés) — 2 questions statiques + générateur (6 types)
+
+Programme (nombres et calculs) : calculer le double et la moitié des nombres usuels jusqu'à 100 (et 200 pour les moitiés), comprendre le double comme n + n et la moitié comme un partage en deux parts égales.
+
+| Ce qui est travaillé | Exemples dans l'application |
+|---|---|
+| Double d'un nombre | double de 25 → 50 ; double de 14 → 28 |
+| Moitié d'un nombre | moitié de 48 → 24 ; moitié de 150 → 75 |
+| Situations concrètes | « Léo en a le double » (billes) ; « Maman partage 36 bonbons en deux parts égales » |
+| Terme manquant | « Le double de … est 18 » → 9 ; « La moitié de … est 15 » → 30 |
+
+### `math-complements` — Compléments à 10 et à 100 (Calcul mental · compléments) — 2 questions statiques + générateur (7 types)
+
+Programme (nombres et calculs) : connaître les compléments à 10, calculer ce qui manque pour arriver à 100 (dizaines entières et nombres terminés par 5), utiliser une addition jusqu'à 10 pour compléter jusqu'à 100.
+
+| Ce qui est travaillé | Exemples dans l'application |
+|---|---|
+| Compléments à 10 | « 6 + … = 10 » → 4 ; « 8 + … = 10 » → 2 |
+| Compléments à 100 | « 30 + … = 100 » → 70 ; « 45 + … = 100 » → 55 |
+| Terme manquant en premier | « … + 60 = 100 » → 40 |
+| Situations concrètes | « Lina a 7 billes. Combien lui en manque-t-il pour en avoir 10 ? » ; « Lina a 40 €. Combien lui manque-t-il pour avoir 100 € ? » |
+| Lien 10 → 100 | « 7 + 3 = 10. Que font 70 + 30 ? » → 100 |
+
 ## 3. Couverture et limites
 
-- Les 16 missions couvrent les cinq grands domaines du français (oral, lecture, écriture/orthographe, lexique, grammaire) et les quatre domaines des mathématiques du cycle 2.
+- Les 22 missions couvrent les cinq grands domaines du français (oral, lecture, écriture/orthographe, lexique, grammaire) et les quatre domaines des mathématiques du cycle 2.
 - L'écriture « productrice » (rédiger un texte, réviser son écrit) n'est pas évaluée en V1 : l'application propose des QCM et des réponses numériques, pas de saisie libre de texte.
 - La lecture à voix haute (fluence) n'est pas mesurée : le bouton « Écouter » aide à la compréhension, il ne note pas l'enfant.
 - La géométrie sur papier (tracer avec la règle, l'équerre) n'est pas pratiquée : les questions portent sur la reconnaissance et le vocabulaire.

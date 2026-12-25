@@ -34,7 +34,7 @@ Choix structurants (voir §9) : zéro dépendance npm, JavaScript natif sans fra
 school-ce1/
 ├── server.js                     # serveur HTTP + API + SQLite
 ├── package.json                  # scripts start / dev, engines >= 22.5
-├── content/catalog.json          # 16 missions, 7 badges d'étape, avatars, 5 questions/mission
+├── content/catalog.json          # 22 missions, 7 badges d'étape, avatars, 5 questions/mission
 ├── public/
 │   ├── index.html
 │   ├── css/styles.css
@@ -60,7 +60,7 @@ Fichiers générés au démarrage (non versionnés) : `data/ce1.db`, `data/ce1.d
 |---|---|
 | `core.js` | `shuffle`, `randInt`, `pick`, `sample`, `qcm(correct, wrongs, base)` (mélange les propositions et renvoie l'index de la bonne réponse), `escapeHtml`. |
 | `visuals.js` | `render(visual)` : `fraction` (camembert/barre), `clock`, `shape`, `word` (syllabes colorées), `column` (opération posée), `barchart`, `table`. Tout est en SVG/HTML local, avec `aria-label`. |
-| `data/francais.js` | 7 banques statiques (`questions`), 9 à 15 questions par mission. |
+| `data/francais.js` | 10 banques statiques (`questions`), 9 à 16 questions par mission. |
 | `data/maths.js` | Banques statiques + générateurs (`generate()`, `staticCount`). Helpers : `numQ` (choix numériques), `padQ` (pavé numérique). |
 | `app.js` | État global, routeur de vues (`profiles`, `home`, `intro`, `game`, `result`, `collection`, `adult`), modales (`settings`, `pause`, `adult-gate`), moteur de session, barème local d'affichage, synthèse vocale, sons Web Audio, confettis, appels API. |
 
@@ -128,7 +128,7 @@ stars  = score + (score === total ? 2 : 0)
 
 Badges :
 - badge de mission `mission:<id>` inséré avec `INSERT OR IGNORE` à chaque session ;
-- étapes évaluées après insertion à partir de toutes les sessions du profil : `first-mission`, `perfect`, `stars-50`, `stars-100`, `fr-explorer` (7 missions de français), `math-explorer` (9 missions de maths), `champion` (16 missions) ;
+- étapes évaluées après insertion à partir de toutes les sessions du profil : `first-mission`, `perfect`, `stars-50`, `stars-100`, `fr-explorer` (10 missions de français), `math-explorer` (12 missions de maths), `champion` (22 missions) ;
 - seuls les badges nouvellement insérés sont renvoyés dans `newBadges`.
 
 Sécurité : corps limité à 16 Ko, JSON objet obligatoire, identifiants numériques vérifiés, requêtes préparées, avatars limités au catalogue, aucun secret.
@@ -214,7 +214,7 @@ Transitions :
 
 ## 8. Contenu : conventions et garde-fous
 
-- IDs de missions : `fr-*` (7), `math-*` (9) — alignés entre `content/catalog.json` et `CE1_BANKS`.
+- IDs de missions : `fr-*` (10), `math-*` (12) — alignés entre `content/catalog.json` et `CE1_BANKS`.
 - Chaque banque : `{ questions: [...] }` ou `{ staticCount, questions: [...], generate() }`.
 - `qcm(correct, wrongs, base)` garantit une réponse unique et un index valide ; `numQ` et `padQ` (maths) standardisent les questions numériques.
 - Bornes : CP/CE1 uniquement ; entiers ≤ 1000 ; tables de multiplication 0–10 ; fractions de dénominateur 2, 3, 4, 5, 6, 8 ou 10 et ≤ 1 ; horloge limitée aux heures entières, demi-heures et quarts d'heure ; monnaie en euros et centimes (écriture à virgule).
@@ -235,7 +235,7 @@ Transitions :
 ## 10. Vérification (fait pendant le développement)
 
 - `node --check` sur `server.js` et les 5 fichiers JS front.
-- Script de validation du contenu : 16 banques présentes, réponses valides, explications présentes, 400 tirages par générateur, visuels rendus.
+- Script de validation du contenu : 22 banques présentes, réponses valides, explications présentes, 400 tirages par générateur, visuels rendus.
 - Test de fumée API : santé, catalogue, création de profil, validation (profil vide → 400, mission inconnue → 400, score incohérent → 400), session parfaite (7 étoiles, maîtrise 3, badges `mission:fr-sons`, `first-mission`, `perfect`), progression, fichiers statiques, réinitialisation, suppression.
 - Vérification visuelle dans un navigateur (Playwright) : création de profil, carte, introduction, QCM, pavé numérique, indices, erreurs et révélation, pause, résultat, collection, réglages, porte adulte, espace adulte, suppression. Largeurs observées : 432, 500, 1009 px. Aucune erreur console.
 

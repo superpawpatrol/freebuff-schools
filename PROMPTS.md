@@ -61,7 +61,7 @@ TRAVAIL DEMANDÉ :
 1. package.json : nom « school-ce1 », scripts "start": "node server.js" et "dev": "node --watch server.js", "engines": { "node": ">=22.5.0" }, aucune dépendance.
 2. .gitignore : data/, node_modules/, *.log, .env.
 3. content/catalog.json : la source de vérité du contenu.
-   - 16 missions (7 français, 9 mathématiques) : pour chacune id, matière (francais | maths), titre, sous-domaine, description courte, icône emoji, identifiant de teinte (parmi 8), et une liste ordonnée. Utilise exactement les ids, titres et sous-domaines du tableau FR-06 de specs/specification.md.
+   - 22 missions (10 français, 12 mathématiques) : pour chacune id, matière (francais | maths), titre, sous-domaine, description courte, icône emoji, identifiant de teinte (parmi 8), et une liste ordonnée. Utilise exactement les ids, titres et sous-domaines du tableau FR-06 de specs/specification.md.
    - 8 avatars (emoji d'animaux).
    - 7 badges d'étape : first-mission, perfect, stars-50, stars-100, fr-explorer, math-explorer, champion — avec nom, description, icône emoji et condition (voir FR-05).
    - "questionsPerMission": 5.
@@ -95,19 +95,19 @@ Critères d'acceptation : le serveur démarre, toutes les vérifications ci-dess
 ```text
 Étape 2 (voir specs/programme-ce1.md, specs/specification.md FR-06, specs/plan.md §6.1 et §8).
 
-OBJECTIF : écrire tout le contenu des 16 missions sous forme de données, sans interface.
+OBJECTIF : écrire tout le contenu des 22 missions sous forme de données, sans interface.
 
 TRAVAIL DEMANDÉ :
 1. public/js/core.js : objet global window.CE1 avec shuffle, randInt(a, b), pick(arr), sample(arr, n), qcm(correct, wrongs, base) et escapeHtml(texte).
    - qcm(correct, wrongs, base) construit une question à choix multiples : propositions mélangées, champ choices, answer = index de la bonne réponse, et tous les champs de base (prompt, hint, explain, passage, visual).
    - Chaque proposition peut être un texte ou un objet { emoji, text }.
-2. public/js/data/francais.js : banques CE1_BANKS['fr-sons'], ['fr-mots'], ['fr-phrase'], ['fr-accords'], ['fr-ortho'], ['fr-lire'], ['fr-ecoute'].
-   - Respecte les thèmes et les exemples de specs/programme-ce1.md §1. Nombre de questions : 14, 15, 14, 16, 15, 9, 12.
+2. public/js/data/francais.js : banques CE1_BANKS['fr-sons'], ['fr-mots'], ['fr-phrase'], ['fr-accords'], ['fr-ortho'], ['fr-lire'], ['fr-ecoute'], ['fr-sujet-verbe'], ['fr-pronoms'], ['fr-c-s'].
+   - Respecte les thèmes et les exemples de specs/programme-ce1.md §1. Nombre de questions : 14, 15, 14, 16, 15, 9, 12, 16, 16, 16.
    - Chaque question a : prompt, choices (2 à 4), answer, explain, hint. Les questions fr-lire et fr-ecoute ont aussi un passage court (2 à 4 phrases). Ajoute un visual { kind: 'word', parts: [...] } quand c'est utile.
    - Ton positif, univers d'enfant (école, animaux, jeux, gâteaux, famille). Aucun contenu anxiogène.
-3. public/js/data/maths.js : banques CE1_BANKS['math-nombres'], ['math-calcul'], ['math-operations'], ['math-problemes'], ['math-fractions'], ['math-mesures'], ['math-temps'], ['math-geo'], ['math-donnees'].
+3. public/js/data/maths.js : banques CE1_BANKS['math-nombres'], ['math-calcul'], ['math-operations'], ['math-problemes'], ['math-fractions'], ['math-mesures'], ['math-temps'], ['math-geo'], ['math-donnees'], ['math-tables'], ['math-doubles'], ['math-complements'].
    - Banques statiques : math-mesures (16), math-geo (17), math-temps (15 + générateur d'horloge, staticCount 3), math-donnees (6 sur un tableau à double entrée « transport des élèves », staticCount 3, + générateur de diagramme en barres à 4 fruits : types read, max, diff, total).
-   - Banques avec générateur : math-nombres (4 statiques dont 2 tirées, 7 types : chiffre des centaines/dizaines/unités, décomposition, nombre juste après, comparaison, plus grand nombre, encadrement, nombre juste avant) ; math-calcul (générateur seul, 13 types : + dizaines, − dizaines, + centaines, − centaines, + 9/19/29, − 9, × 10, double, moitié, complément, table d'addition, table de multiplication, facteur manquant) ; math-operations (2 statiques, 6 types dont addition posée, soustraction posée, somme de 3 nombres, commutativité, pair/impair, choix de l'opération pour des rangées d'élèves) ; math-problemes (5 statiques dont 2 tirées, 6 types : parties-tout, état initial, « de plus », écart, paquets, partage) ; math-fractions (2 statiques, 7 types : fraction coloriée, numérateur/dénominateur, comparaison même dénominateur, comparaison de fractions unitaires, addition, soustraction, complément à 1).
+   - Banques avec générateur : math-nombres (4 statiques dont 2 tirées, 7 types : chiffre des centaines/dizaines/unités, décomposition, nombre juste après, comparaison, plus grand nombre, encadrement, nombre juste avant) ; math-calcul (générateur seul, 13 types : + dizaines, − dizaines, + centaines, − centaines, + 9/19/29, − 9, × 10, double, moitié, complément, table d'addition, table de multiplication, facteur manquant) ; math-operations (2 statiques, 6 types dont addition posée, soustraction posée, somme de 3 nombres, commutativité, pair/impair, choix de l'opération pour des rangées d'élèves) ; math-problemes (5 statiques dont 2 tirées, 6 types : parties-tout, état initial, « de plus », écart, paquets, partage) ; math-fractions (2 statiques, 7 types : fraction coloriée, numérateur/dénominateur, comparaison même dénominateur, comparaison de fractions unitaires, addition, soustraction, complément à 1) ; math-tables (générateur seul, 4 types : table de +1 à +10, terme manquant, petit problème, plus grand résultat) ; math-doubles (2 statiques, 6 types : double, moitié, double en situation, moitié en situation, terme manquant « double », terme manquant « moitié ») ; math-complements (2 statiques, 7 types : complément à 10, complément à 100 avec des dizaines, complément à 100 avec des nombres terminés par 5, premier terme manquant, situations concrètes à 10 et à 100, lien 10 → 100).
    - Chaque générateur renvoie une question complète avec prompt, answer, explain et hint, construits à partir des nombres tirés (pas de texte incohérent).
    - QCM numériques : 4 propositions distinctes et plausibles. Pavé numérique : answer est un nombre ; utilise-le pour les calculs posés et les nombres à écrire.
    - Visuels décrits dans les questions : { kind: 'fraction', num, den, shape: 'pie' | 'bar' }, { kind: 'clock', h, m }, { kind: 'shape', shape: 'carre' | 'rectangle' | 'triangle' | 'disque' }, { kind: 'word', parts }, { kind: 'column', terms, op }, { kind: 'barchart', labels, values }, { kind: 'table', cols, rows }.
@@ -118,7 +118,7 @@ VÉRIFICATIONS À FAIRE :
 - un script de validation (temporaire, non versionné) qui charge les banques avec un window factice et vérifie, pour chaque question statique et pour 400 tirages de chaque générateur : prompt et explain présents, answer valide (index dans les choices pour un QCM, nombre ≥ 0 pour le pavé), propositions distinctes, bornes respectées ; puis qui compte les questions par banque.
 - Montre-moi le résultat (attendu : « VALIDATION CONTENU OK » et les compteurs).
 
-Critères d'acceptation : 16 banques présentes, au moins 5 questions possibles par mission, aucun doublon de proposition, aucune erreur au chargement. N'écris pas encore l'interface.
+Critères d'acceptation : 22 banques présentes, au moins 5 questions possibles par mission, aucun doublon de proposition, aucune erreur au chargement. N'écris pas encore l'interface.
 ```
 
 ---
@@ -141,7 +141,7 @@ TRAVAIL DEMANDÉ :
    - Accessibilité : :focus-visible (contour 4 px), contrastes AA pour les textes, cibles ≥ 44 px, pas de texte justifié, animations désactivées avec html[data-calm="true"] et avec prefers-reduced-motion.
 4. public/js/app.js (début) : état global, settings (dyslexiaFont true, fontScale 'normal', readAloud true, calm false, sound true) persistés dans localStorage (clé ce1_settings_v1), application des attributs data-font, data-scale, data-calm sur <html>, chargement du catalogue par GET /api/catalog, écran d'erreur « Oups ! » avec bouton « Réessayer » si le serveur ne répond pas.
 5. Écran « Qui joue aujourd'hui ? » : liste des profils (avatar, nom, étoiles), bouton « Nouveau joueur », formulaire de création (prénom ou surnom 1–16 caractères, choix parmi les 8 avatars, message d'erreur clair), puis carte.
-6. Écran carte : en-tête (logo « Héros du CE1 » avec mascotte renard, total d'étoiles, bouton collection 🏅, bouton réglages ⚙️, bouton adulte 👨‍👩‍👧), message « Bonjour {prénom} ! Prends ton temps : il n'y a pas de chrono. », compteur « Missions terminées x / 16 », encart « Mission du jour » (mission la moins jouée, stable pour un profil et un jour donné, bouton « C'est parti ! »), puis deux sections Français (7 missions) et Mathématiques (9 missions) avec progression et cartes de mission (icône, titre, sous-domaine, étoiles de maîtrise 0–3).
+6. Écran carte : en-tête (logo « Héros du CE1 » avec mascotte renard, total d'étoiles, bouton collection 🏅, bouton réglages ⚙️, bouton adulte 👨‍👩‍👧), message « Bonjour {prénom} ! Prends ton temps : il n'y a pas de chrono. », compteur « Missions terminées x / 22 », encart « Mission du jour » (mission la moins jouée, stable pour un profil et un jour donné, bouton « C'est parti ! »), puis deux sections Français (10 missions) et Mathématiques (12 missions) avec progression et cartes de mission (icône, titre, sous-domaine, étoiles de maîtrise 0–3).
 7. La mascotte « Pixel le renard » est un SVG inline dessiné dans le code (aucun fichier image externe).
 
 VÉRIFICATIONS À FAIRE :
@@ -205,8 +205,8 @@ TRAVAIL DEMANDÉ :
    - recharger GET /api/profiles/:id/progress et mettre à jour le profil, les badges et la carte ;
    - si l'appel échoue : afficher quand même le résultat local avec un message d'avertissement (« Ta partie n'a pas pu être enregistrée… »).
 2. Écran de résultat : grande mascotte joyeuse, titre (« Mission réussie sans faute ! » si 5/5, sinon « Mission terminée ! »), 3 étoiles de maîtrise (rating), score (« x / 5 bonnes réponses du premier coup »), bloc « +N étoiles » et total du profil, liste des nouveaux badges (icône, nom), boutons « Rejouer » (relance la même mission immédiatement), « Retour à la carte », « Ma collection ». Confettis (CSS/JS) sauf si le mode calme est actif.
-3. Badges : afficher les 23 badges (16 badges de mission « mission:<id> » + les 7 badges d'étape du catalogue). Un badge débloqué est coloré avec « Mission terminée ✓ » ou « Débloqué ✓ » ; un badge verrouillé est grisé, avec un cadenas et sa condition (« Termine la mission pour débloquer ce badge. », « Réussir une mission sans aucune erreur. », « Gagner 50 étoiles. », etc.).
-4. Écran « Ma collection » : bouton retour, titre, compteur total d'étoiles et « x / 23 badges », sections « Badges des missions » et « Badges des défis ». Revenir à la carte met à jour l'affichage.
+3. Badges : afficher les 29 badges (22 badges de mission « mission:<id> » + les 7 badges d'étape du catalogue). Un badge débloqué est coloré avec « Mission terminée ✓ » ou « Débloqué ✓ » ; un badge verrouillé est grisé, avec un cadenas et sa condition (« Termine la mission pour débloquer ce badge. », « Réussir une mission sans aucune erreur. », « Gagner 50 étoiles. », etc.).
+4. Écran « Ma collection » : bouton retour, titre, compteur total d'étoiles et « x / 29 badges », sections « Badges des missions » et « Badges des défis ». Revenir à la carte met à jour l'affichage.
 5. Carte : après une session, la mission affiche sa meilleure maîtrise (1 à 3 étoiles, grisées sinon), les barres de progression des mondes avancent, le compteur « Missions terminées » et le total d'étoiles sont à jour. La « Mission du jour » change si elle a été jouée.
 6. Message de fin de carte : « Pixel t'accompagne : une question à la fois, sans chrono. Prends ton temps ! 🦊 ».
 
@@ -266,7 +266,7 @@ TRAVAIL DEMANDÉ :
 2. Espace adulte (pleine page) :
    - bouton « ← Retour » (revient à la carte, ou à l'écran des profils s'il n'y a plus de profil) ;
    - encadré d'information : « Suivi de la progression. Les profils et les résultats sont enregistrés dans une base SQLite sur cet ordinateur. Aucune donnée ne part sur Internet. » et « Comment lire les résultats : une mission rapporte jusqu'à 3 étoiles de maîtrise. Les questions sont courtes, sans chrono, et l'enfant peut réessayer sans perdre d'étoile déjà gagnée. » ;
-   - pour chaque profil (GET /api/profiles/:id/progress) : avatar, nom, boutons « Réinitialiser » et « Supprimer », alors que « {totalStars} étoiles », « {missions terminées} / 16 missions », « {parties} parties », « Temps de jeu : … », « Dernière partie : … » (date courte en français), et un bloc repliable « Détail par mission » (tableau : Mission, Meilleure réussite en étoiles, Meilleur score « x / 5 », Parties, Dernière fois) ;
+   - pour chaque profil (GET /api/profiles/:id/progress) : avatar, nom, boutons « Réinitialiser » et « Supprimer », alors que « {totalStars} étoiles », « {missions terminées} / 22 missions », « {parties} parties », « Temps de jeu : … », « Dernière partie : … » (date courte en français), et un bloc repliable « Détail par mission » (tableau : Mission, Meilleure réussite en étoiles, Meilleur score « x / 5 », Parties, Dernière fois) ;
    - « Réinitialiser » : confirmation (« Réinitialiser la progression de {nom} ? Les étoiles et les badges seront effacés. ») puis POST /reset et rechargement ;
    - « Supprimer » : confirmation (« Supprimer le profil de {nom} et toute sa progression ? ») puis DELETE, rechargement ; s'il ne reste aucun profil : « Aucun profil pour le moment. » ;
    - état vide : « Aucun profil pour le moment. » ;
@@ -293,11 +293,11 @@ OBJECTIF : vérifier l'ensemble, documenter et publier sur le dépôt cible.
 TRAVAIL DEMANDÉ :
 1. Vérifications complètes :
    - node --check sur server.js et tous les fichiers de public/js/ ;
-   - relance le script de validation du contenu (16 banques, réponses valides, explications, 400 tirages par générateur) ;
+   - relance le script de validation du contenu (22 banques, réponses valides, explications, 400 tirages par générateur) ;
    - démarre le serveur sur une base temporaire et rejoue le test de fumée API de l'étape 1 ;
    - vérifie dans le navigateur (si disponible) le parcours : créer un profil → carte → mission QCM → mission pavé numérique → résultat → collection → réglages → porte adulte → espace adulte → retour. Vérifie l'absence d'erreur console.
    - liste ce que tu n'as pas pu vérifier (lecteur d'écran, audio réel, Safari, 360 px exactement, etc.). Ne prétends rien sans l'avoir observé.
-2. README.md en français : présentation, captures d'écran (dossier docs/captures/), fonctionnalités, accessibilité, tableau des 16 missions, prérequis (Node.js ≥ 22.5), démarrage (npm start, http://localhost:3000, variables PORT et CE1_DB_PATH), structure du projet, API, données et confidentialité, démarche SDD et prompts (specs/, PROMPTS.md), limites, licences (code et polices OFL).
+2. README.md en français : présentation, captures d'écran (dossier docs/captures/), fonctionnalités, accessibilité, tableau des 22 missions, prérequis (Node.js ≥ 22.5), démarrage (npm start, http://localhost:3000, variables PORT et CE1_DB_PATH), structure du projet, API, données et confidentialité, démarche SDD et prompts (specs/, PROMPTS.md), limites, licences (code et polices OFL).
 3. Vérifie que .gitignore exclut data/, node_modules/, *.log.
 4. Dépôt GitHub cible : https://github.com/superpawpatrol/school-ce1
    - Si ce dépôt est accessible et que je confirme : crée une branche « feature/v1-socle », ajoute tous les fichiers du projet (sans data/), fais un commit dont le message explique le pourquoi (« Application CE1 de français et de maths accessible TDAH/dyslexie : socle complet, contenu, interface et prompts SDD »), pousse la branche et ouvre une pull request vers la branche principale. Montre-moi le lien de la pull request.

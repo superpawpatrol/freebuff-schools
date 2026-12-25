@@ -67,6 +67,33 @@
       "description": "Écoute une histoire ou une consigne, puis réponds."
     },
     {
+      "id": "fr-sujet-verbe",
+      "subject": "francais",
+      "title": "Le sujet et le verbe",
+      "icon": "🕵️",
+      "tint": "coral",
+      "domain": "Grammaire · sujet et verbe",
+      "description": "Repère le sujet (qui fait l'action) et le verbe (ce qu'on fait)."
+    },
+    {
+      "id": "fr-pronoms",
+      "subject": "francais",
+      "title": "Les pronoms personnels",
+      "icon": "👤",
+      "tint": "violet",
+      "domain": "Grammaire · pronoms",
+      "description": "Remplace le sujet par je, tu, il, elle, nous, vous, ils ou elles."
+    },
+    {
+      "id": "fr-c-s",
+      "subject": "francais",
+      "title": "La lettre C et la lettre S",
+      "icon": "🔠",
+      "tint": "leaf",
+      "domain": "Orthographe · lettres C et S",
+      "description": "Entends le son [s], [z] ou [k] et choisis la bonne lettre."
+    },
+    {
       "id": "math-nombres",
       "subject": "maths",
       "title": "Nombres jusqu'à 1000",
@@ -146,6 +173,33 @@
       "tint": "ocean",
       "domain": "Organisation et gestion de données",
       "description": "Lis un tableau et un diagramme en barres."
+    },
+    {
+      "id": "math-tables",
+      "subject": "maths",
+      "title": "Tables d'addition",
+      "icon": "🧮",
+      "tint": "sun",
+      "domain": "Calcul mental · tables",
+      "description": "Tables d'addition de +1 à +10 : calcule, complète et compare."
+    },
+    {
+      "id": "math-doubles",
+      "subject": "maths",
+      "title": "Doubles et moitiés",
+      "icon": "🍰",
+      "tint": "rose",
+      "domain": "Calcul mental · doubles et moitiés",
+      "description": "Calcule le double d'un nombre et partage un nombre en deux."
+    },
+    {
+      "id": "math-complements",
+      "subject": "maths",
+      "title": "Compléments à 10 et à 100",
+      "icon": "🔟",
+      "tint": "sky",
+      "domain": "Calcul mental · compléments",
+      "description": "Trouve ce qui manque pour arriver à 10 ou à 100."
     }
   ],
   "milestones": [
@@ -153,8 +207,8 @@
     { "id": "perfect", "title": "Sans faute", "icon": "🌟", "description": "Réussir une mission sans aucune erreur." },
     { "id": "stars-50", "title": "Chasseur d'étoiles", "icon": "⭐", "description": "Gagner 50 étoiles." },
     { "id": "stars-100", "title": "Légende des étoiles", "icon": "🌠", "description": "Gagner 100 étoiles." },
-    { "id": "fr-explorer", "title": "As des mots", "icon": "📚", "description": "Terminer les 7 missions de français." },
-    { "id": "math-explorer", "title": "As des nombres", "icon": "🧮", "description": "Terminer les 9 missions de mathématiques." },
+    { "id": "fr-explorer", "title": "As des mots", "icon": "📚", "description": "Terminer les 10 missions de français." },
+    { "id": "math-explorer", "title": "As des nombres", "icon": "🧮", "description": "Terminer les 12 missions de mathématiques." },
     { "id": "champion", "title": "Grand champion CE1", "icon": "🏆", "description": "Terminer toutes les missions." }
   ]
 }

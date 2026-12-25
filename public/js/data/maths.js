@@ -951,4 +951,219 @@
       });
     },
   };
+
+  // -------------------------------------------------------------------------
+  // math-tables — Calcul mental : tables d'addition de +1 à +10
+  // -------------------------------------------------------------------------
+  banks['math-tables'] = {
+    generate() {
+      const type = pick(['table', 'missing', 'story', 'largest']);
+
+      if (type === 'table') {
+        const table = randInt(1, 10);
+        const b = randInt(1, 10);
+        const ans = table + b;
+        return numQ(`Calcule : ${table} + ${b}`, ans, [ans - 1, ans + 1, ans + 2], {
+          hint: `C’est la table de +${table}. Tu peux compter ${b} pas à partir de ${table}, ou l’inverse.`,
+          explain: `${table} + ${b} = ${ans}.`,
+        });
+      }
+
+      if (type === 'missing') {
+        const table = randInt(2, 9);
+        const b = randInt(1, 10);
+        const total = table + b;
+        return numQ(`Complète : ${table} + … = ${total}`, b, [b + 1, b - 1, table], {
+          hint: `Cherche dans la table de +${table} : ${table} + combien font ${total} ?`,
+          explain: `${total} − ${table} = ${b}. Donc ${table} + ${b} = ${total}.`,
+        });
+      }
+
+      if (type === 'story') {
+        const a = randInt(1, 10);
+        const b = randInt(1, 10);
+        const ans = a + b;
+        return numQ(`Lina a ${a} billes. Elle en gagne ${b} de plus. Combien de billes a-t-elle maintenant ?`, ans, [ans - 1, ans + 1, ans + 2], {
+          hint: `Ajoute les ${b} billes gagnées aux ${a} billes du départ.`,
+          explain: `${a} + ${b} = ${ans}. Lina a ${ans} billes.`,
+        });
+      }
+
+      // largest : quatre additions de tables différentes, résultats distincts
+      const additions = [];
+      let guard = 0;
+      while (additions.length < 4 && guard < 300) {
+        guard += 1;
+        const a = randInt(1, 10);
+        const b = randInt(1, 10);
+        const sum = a + b;
+        if (!additions.some((it) => it.sum === sum)) additions.push({ sum, text: `${a} + ${b}` });
+      }
+      additions.sort((x, y) => y.sum - x.sum);
+      const best = additions[0];
+      const others = additions.slice(1);
+      return qcm(best.text, others.map((it) => it.text), {
+        prompt: 'Quelle addition donne le plus grand résultat ?',
+        hint: 'Calcule chaque addition dans ta tête, puis compare les résultats.',
+        explain: `${best.text} = ${best.sum}. C’est le plus grand résultat ; les autres font ${others.map((it) => it.sum).join(', ')}.`,
+      });
+    },
+  };
+
+  // -------------------------------------------------------------------------
+  // math-doubles — Calcul mental : les doubles et les moitiés
+  // -------------------------------------------------------------------------
+  banks['math-doubles'] = {
+    staticCount: 2,
+    questions: [
+      numQ('Quel est le double de 25 ?', 50, [30, 45, 55], {
+        hint: 'Le double de 25, c’est 25 + 25.',
+        explain: '25 + 25 = 50. Le double de 25 est 50.',
+      }),
+      numQ('Quelle est la moitié de 48 ?', 24, [20, 28, 42], {
+        hint: 'Partage 48 en deux parts égales.',
+        explain: '24 + 24 = 48. La moitié de 48 est 24.',
+      }),
+    ],
+    generate() {
+      const type = pick(['double', 'half', 'doubleStory', 'halfStory', 'missingDouble', 'missingHalf']);
+      const doubles = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 25, 30, 35, 40, 45, 50, 60, 75, 100];
+      const halves = [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 46, 48, 50, 60, 70, 80, 90, 100, 120, 150, 200];
+
+      if (type === 'double') {
+        const n = pick(doubles);
+        const ans = n * 2;
+        return numQ(`Calcule le double de ${n}.`, ans, [ans - 2, ans + 2, n + 10], {
+          hint: 'Le double d’un nombre, c’est ce nombre ajouté à lui-même.',
+          explain: `${n} + ${n} = ${ans}. Le double de ${n} est ${ans}.`,
+        });
+      }
+
+      if (type === 'half') {
+        const n = pick(halves);
+        const ans = n / 2;
+        return numQ(`Calcule la moitié de ${n}.`, ans, [ans - 1, ans + 1, ans + 10], {
+          hint: 'La moitié d’un nombre, c’est ce nombre partagé en deux parts égales.',
+          explain: `${ans} + ${ans} = ${n}. La moitié de ${n} est ${ans}.`,
+        });
+      }
+
+      if (type === 'doubleStory') {
+        const n = pick([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 25, 30]);
+        const ans = n * 2;
+        return numQ(`Lina a ${n} billes. Léo en a le double. Combien de billes Léo a-t-il ?`, ans, [n + 2, ans - 2, ans + 2], {
+          hint: `« Le double », c’est deux fois plus : ${n} + ${n}.`,
+          explain: `${n} + ${n} = ${ans}. Léo a ${ans} billes.`,
+        });
+      }
+
+      if (type === 'halfStory') {
+        const n = pick([8, 10, 12, 14, 16, 18, 20, 24, 26, 28, 30, 34, 36, 40, 50, 60, 80, 100]);
+        const ans = n / 2;
+        return numQ(`Maman partage ${n} bonbons en deux parts égales. Combien de bonbons y a-t-il dans chaque part ?`, ans, [ans - 1, ans + 1, ans + 2], {
+          hint: 'Partager en deux parts égales, c’est chercher la moitié.',
+          explain: `${ans} + ${ans} = ${n}. Dans chaque part, il y a ${ans} bonbons.`,
+        });
+      }
+
+      if (type === 'missingDouble') {
+        const n = pick([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 25, 30]);
+        const target = n * 2;
+        return numQ(`Le double de … est ${target}. Quel est ce nombre ?`, n, [n + 1, n - 1, target], {
+          hint: `Cherche le nombre qui, ajouté à lui-même, donne ${target}.`,
+          explain: `${n} + ${n} = ${target}. Ce nombre est ${n}.`,
+        });
+      }
+
+      // missingHalf
+      const n = pick([6, 8, 10, 12, 14, 16, 18, 20, 24, 30, 40, 50, 60, 80, 100]);
+      const half = n / 2;
+      return numQ(`La moitié de … est ${half}. Quel est ce nombre ?`, n, [n + 2, n - 2, half], {
+        hint: `Ce nombre est deux fois plus grand que ${half} : ${half} + ${half}.`,
+        explain: `${half} + ${half} = ${n}. Ce nombre est ${n}.`,
+      });
+    },
+  };
+
+  // -------------------------------------------------------------------------
+  // math-complements — Calcul mental : compléments à 10 et à 100
+  // -------------------------------------------------------------------------
+  banks['math-complements'] = {
+    staticCount: 2,
+    questions: [
+      numQ('Complète : 6 + … = 10', 4, [3, 5, 6], {
+        hint: 'Cherche combien il manque à 6 pour arriver à 10.',
+        explain: '10 − 6 = 4. Donc 6 + 4 = 10.',
+      }),
+      numQ('Complète : 30 + … = 100', 70, [60, 80, 30], {
+        hint: 'Ajoute des dizaines : 40, 50, 60, 70...',
+        explain: '30 + 70 = 100.',
+      }),
+    ],
+    generate() {
+      const type = pick(['c10', 'c100tens', 'c100five', 'firstTerm', 'story10', 'story100', 'link100']);
+
+      if (type === 'c10') {
+        const a = randInt(1, 9);
+        const ans = 10 - a;
+        return numQ(`Complète : ${a} + … = 10`, ans, [ans + 1, ans - 1, a], {
+          hint: `Cherche combien il manque à ${a} pour arriver à 10. Tu peux compter à partir de ${a}.`,
+          explain: `10 − ${a} = ${ans}. Donc ${a} + ${ans} = 10.`,
+        });
+      }
+
+      if (type === 'c100tens') {
+        const a = randInt(1, 9) * 10;
+        const ans = 100 - a;
+        return numQ(`Complète : ${a} + … = 100`, ans, [ans + 10, ans - 10, a], {
+          hint: `Ajoute des dizaines jusqu’à 100. ${a}, c’est ${a / 10} dizaines ; 100, c’est 10 dizaines.`,
+          explain: `${a} + ${ans} = 100.`,
+        });
+      }
+
+      if (type === 'c100five') {
+        const a = pick([15, 25, 35, 45, 55, 65, 75, 85]);
+        const ans = 100 - a;
+        return numQ(`Complète : ${a} + … = 100`, ans, [ans + 10, ans - 10, a], {
+          hint: 'Complète d’abord les unités pour arriver au nombre de dizaines suivant, puis les dizaines jusqu’à 100.',
+          explain: `${a} + ${ans} = 100.`,
+        });
+      }
+
+      if (type === 'firstTerm') {
+        const b = pick([20, 30, 40, 50, 60, 70, 80, 15, 25, 35, 45, 55, 65, 75, 85]);
+        const ans = 100 - b;
+        return numQ(`Complète : … + ${b} = 100`, ans, [ans + 10, ans - 10, b], {
+          hint: `Cherche ce qui manque à ${b} pour arriver à 100.`,
+          explain: `100 − ${b} = ${ans}. Donc ${ans} + ${b} = 100.`,
+        });
+      }
+
+      if (type === 'story10') {
+        const a = randInt(1, 9);
+        const ans = 10 - a;
+        return numQ(`Lina a ${a} billes. Combien lui en manque-t-il pour en avoir 10 ?`, ans, [ans + 1, ans - 1, a], {
+          hint: `Cherche ce qui manque à ${a} pour arriver à 10.`,
+          explain: `10 − ${a} = ${ans}. Il lui manque ${ans} billes.`,
+        });
+      }
+
+      if (type === 'story100') {
+        const a = randInt(1, 9) * 10;
+        const ans = 100 - a;
+        return numQ(`Lina a ${a} €. Combien lui manque-t-il pour avoir 100 € ?`, ans, [ans + 10, ans - 10, a], {
+          hint: `Cherche ce qui manque à ${a} pour arriver à 100.`,
+          explain: `100 − ${a} = ${ans}. Il lui manque ${ans} €.`,
+        });
+      }
+
+      // link100 : utiliser une addition jusqu'à 10 pour compléter jusqu'à 100
+      const a = randInt(1, 9);
+      const b = 10 - a;
+      return numQ(`${a} + ${b} = 10. Que font ${a * 10} + ${b * 10} ?`, 100, [10, 110, 1000], {
+        hint: `${a * 10}, ce sont ${a} dizaines, et ${b * 10}, ${b} dizaines. ${a} dizaines + ${b} dizaines = 10 dizaines.`,
+        explain: `${a * 10} + ${b * 10} = 100 : comme ${a} + ${b} = 10, on obtient 10 dizaines, c’est-à-dire 100.`,
+      });
+    },
+  };
 })();
