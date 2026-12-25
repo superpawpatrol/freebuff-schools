@@ -1,0 +1,15 @@
+{
+  "name": "school-ce1",
+  "version": "1.0.0",
+  "description": "Héros du CE1 — application web éducative (français et mathématiques) adaptée aux enfants de 7 ans, TDAH et dyslexie.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}

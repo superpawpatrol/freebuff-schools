@@ -1,0 +1,160 @@
+{
+  "appName": "Héros du CE1",
+  "questionsPerMission": 5,
+  "avatars": ["🦊", "🐼", "🦁", "🐨", "🐸", "🐙", "🦄", "🐯"],
+  "missions": [
+    {
+      "id": "fr-sons",
+      "subject": "francais",
+      "title": "Sons et syllabes",
+      "icon": "🔤",
+      "tint": "coral",
+      "domain": "Lecture · décodage",
+      "description": "Écoute les sons, découpe les syllabes et reconnais les lettres."
+    },
+    {
+      "id": "fr-mots",
+      "subject": "francais",
+      "title": "Mots et sens",
+      "icon": "💡",
+      "tint": "sun",
+      "domain": "Vocabulaire",
+      "description": "Synonymes, contraires, familles de mots et expressions."
+    },
+    {
+      "id": "fr-phrase",
+      "subject": "francais",
+      "title": "La phrase",
+      "icon": "🧩",
+      "tint": "mint",
+      "domain": "Grammaire",
+      "description": "Sujet, verbe, types de phrases et classes de mots."
+    },
+    {
+      "id": "fr-accords",
+      "subject": "francais",
+      "title": "Accords et verbes",
+      "icon": "✏️",
+      "tint": "sky",
+      "domain": "Orthographe grammaticale",
+      "description": "Accords du groupe nominal, sujet-verbe et conjugaison."
+    },
+    {
+      "id": "fr-ortho",
+      "subject": "francais",
+      "title": "Orthographe des mots",
+      "icon": "🔎",
+      "tint": "violet",
+      "domain": "Orthographe lexicale",
+      "description": "Lettres muettes, accents et mots bien écrits."
+    },
+    {
+      "id": "fr-lire",
+      "subject": "francais",
+      "title": "Je lis, je comprends",
+      "icon": "📖",
+      "tint": "rose",
+      "domain": "Lecture · compréhension",
+      "description": "De petits textes et des questions pour bien comprendre."
+    },
+    {
+      "id": "fr-ecoute",
+      "subject": "francais",
+      "title": "J'écoute, je comprends",
+      "icon": "🎧",
+      "tint": "leaf",
+      "domain": "Oral",
+      "description": "Écoute une histoire ou une consigne, puis réponds."
+    },
+    {
+      "id": "math-nombres",
+      "subject": "maths",
+      "title": "Nombres jusqu'à 1000",
+      "icon": "🔢",
+      "tint": "ocean",
+      "domain": "Numération",
+      "description": "Centaines, dizaines, unités : lis, écris et compare les nombres."
+    },
+    {
+      "id": "math-calcul",
+      "subject": "maths",
+      "title": "Calcul malin",
+      "icon": "⚡",
+      "tint": "sun",
+      "domain": "Calcul mental",
+      "description": "Doubles, moitiés, tables et astuces de calcul."
+    },
+    {
+      "id": "math-operations",
+      "subject": "maths",
+      "title": "Opérations",
+      "icon": "➕",
+      "tint": "coral",
+      "domain": "Les quatre opérations",
+      "description": "Additions et soustractions posées, sens de la multiplication."
+    },
+    {
+      "id": "math-problemes",
+      "subject": "maths",
+      "title": "Problèmes pas à pas",
+      "icon": "🧠",
+      "tint": "violet",
+      "domain": "Résolution de problèmes",
+      "description": "Comprendre l'histoire, choisir l'opération et répondre."
+    },
+    {
+      "id": "math-fractions",
+      "subject": "maths",
+      "title": "Fractions et partage",
+      "icon": "🍕",
+      "tint": "rose",
+      "domain": "Fractions",
+      "description": "Partage un tout et reconnais les fractions."
+    },
+    {
+      "id": "math-mesures",
+      "subject": "maths",
+      "title": "Mesures et monnaie",
+      "icon": "📏",
+      "tint": "mint",
+      "domain": "Grandeurs et mesures",
+      "description": "Longueurs, masses, euros et centimes."
+    },
+    {
+      "id": "math-temps",
+      "subject": "maths",
+      "title": "L'heure et les durées",
+      "icon": "🕐",
+      "tint": "sky",
+      "domain": "Repérage dans le temps",
+      "description": "Lis l'horloge et calcule des durées."
+    },
+    {
+      "id": "math-geo",
+      "subject": "maths",
+      "title": "Formes, solides et espace",
+      "icon": "🔷",
+      "tint": "leaf",
+      "domain": "Espace et géométrie",
+      "description": "Figures, solides et vocabulaire pour se repérer."
+    },
+    {
+      "id": "math-donnees",
+      "subject": "maths",
+      "title": "Enquêtes et graphiques",
+      "icon": "📊",
+      "tint": "ocean",
+      "domain": "Organisation et gestion de données",
+      "description": "Lis un tableau et un diagramme en barres."
+    }
+  ],
+  "milestones": [
+    { "id": "first-mission", "title": "Premier pas", "icon": "🎉", "description": "Terminer une première mission." },
+    { "id": "perfect", "title": "Sans faute", "icon": "🌟", "description": "Réussir une mission sans aucune erreur." },
+    { "id": "stars-50", "title": "Chasseur d'étoiles", "icon": "⭐", "description": "Gagner 50 étoiles." },
+    { "id": "stars-100", "title": "Légende des étoiles", "icon": "🌠", "description": "Gagner 100 étoiles." },
+    { "id": "fr-explorer", "title": "As des mots", "icon": "📚", "description": "Terminer les 7 missions de français." },
+    { "id": "math-explorer", "title": "As des nombres", "icon": "🧮", "description": "Terminer les 9 missions de mathématiques." },
+    { "id": "champion", "title": "Grand champion CE1", "icon": "🏆", "description": "Terminer toutes les missions." }
+  ]
+}
